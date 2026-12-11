@@ -1,6 +1,7 @@
 """Regression tests: the package reproduces values exported by the experiment notebooks.
 
-Reference values are copied from the exports in results/ (file and column given for each).
+Reference values are copied from the experiment exports (file and column given for each). Exports
+not kept in release 2.0.0 (Experiments 07-09) are in release 1.1.0 on Zenodo.
 Tolerances are tight because the package uses the same integrator, step and bisection as
 Experiment_14_Revision; differences larger than floating-point noise indicate a change in the model.
 """

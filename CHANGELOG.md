@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0 — unreleased
+
+Release accompanying the Research Letter submitted to the *Journal of Periodontal Research*, which replaces the longer manuscript of release 1.1.0. The model package is unchanged (`periomemory` 1.0.0).
+
+- Added: `Experiment_27_Letter_Figure.ipynb` and its export, which produce Figure 1 and every number in the letter.
+- Kept: Experiments 14–17, behind the analyses described in the letter's Supporting Information, and Experiment 11, which Experiment 16 reads.
+- Removed from this release: the notebooks and exports of Experiments 01–10, 12, 13, 19 and R1–R3, and the figure scripts and numbers ledger of the longer manuscript (`make_figures_JPR.py`, `make_figures_JPR_SI.py`, `make_figure_S22.py`, `style.py`, `prepare_figure_data.py`, `numbers_ledger_JPR.csv`). They are unchanged in releases 1.0.0 and 1.1.0 on Zenodo.
+- `Experiment_14_Revision` can optionally read the Experiment 12 export for part 14D, which the letter does not use; that export is in release 1.1.0.
+- README, notebook, results and scripts indexes, and `CITATION.cff` updated for the letter.
+
 ## 1.1.0 — 2026-11-06
 
 Release accompanying the version of the manuscript submitted to the *Journal of Periodontal Research*. The model package is unchanged (`periomemory` 1.0.0), so every notebook and test of 1.0.0 gives the same results.
