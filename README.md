@@ -2,13 +2,13 @@
 
 Code, notebooks and exported data for
 
-> Galli C, Colangelo MT, Rossetti S, Meleti M, Calciolari E. **Modeling the persistence of altered host responsiveness after periodontal therapy.** Submitted to the *Journal of Periodontal Research*, 2026.
+> Galli C, Colangelo MT, Rossetti S, Meleti M, Calciolari E. **Can increased sensitivity to plaque persist after successful periodontal therapy? A modeling study.** Research Letter, submitted to the *Journal of Periodontal Research*, 2026.
 
 [![DOI](https://zenodo.org/badge/1427527316.svg)](https://doi.org/10.5281/zenodo.23513019)
 
 This repository is the **archived scientific record** of the paper. The interactive teaching site, where the model can be explored in the browser, lives separately at **[periodontal-dynamics-lab](https://github.com/CarloGalliUnipr/periodontal-dynamics-lab)**. Results should be cited from this repository (by DOI and version), not from the interactive site.
 
-Release 1.0.0 accompanied an earlier version of the manuscript. Release 1.1.0 adds the experiments, figure scripts and numbers ledger of the JPR version (see `CHANGELOG.md`).
+Release 2.0.0 holds only what the Research Letter uses: the model package, Experiment 27 (Figure 1 and every number in the letter) and the experiments behind the analyses described in its Supporting Information (Experiments 14–17, with Experiment 11 as an input to 16). Releases 1.0.0 and 1.1.0, which accompanied earlier, longer versions of the manuscript, hold every experiment (01–19 and R1–R3) and the figure scripts of those versions. They remain on Zenodo unchanged (see `CHANGELOG.md`).
 
 > **Not a clinical tool.** The model is phenomenological and uncalibrated; its variables are dimensionless and the time mapping (1 unit ≈ 1.7 days) is illustrative. It does not support choosing recall intervals or predicting patient outcomes.
 
@@ -18,9 +18,9 @@ Release 1.0.0 accompanied an earlier version of the manuscript. Release 1.1.0 ad
 |---|---|
 | `src/periomemory/` | Python package: the final model (H, M, A, D), equilibria and folds, and the paper's protocols (therapy, critical challenge, periodic plaque removal, reduced map, episodic activity) |
 | `tests/` | Regression tests: the package reproduces values exported by the notebooks (about 30 s) |
-| `notebooks/` | The Google Colab notebooks that ran every experiment, outputs stripped ([index](notebooks/README.md)) |
-| `results/` | The exported data of each experiment, as produced by the notebooks ([index](results/README.md)) |
-| `scripts/` | The scripts that draw every figure of the paper from the exports, and the numbers ledger ([index](scripts/README.md)) |
+| `notebooks/` | The Google Colab notebooks of the experiments used by the letter, outputs stripped ([index](notebooks/README.md)) |
+| `results/` | The exported data of those experiments, as produced by the notebooks ([index](results/README.md)) |
+| `scripts/` | A script that writes the reference trajectories ([index](scripts/README.md)) |
 | `reference/` | Reference trajectories for checking other implementations, such as the JavaScript engine of the lab |
 | `examples/` | A short script: a treated and a naive site rechallenged at increasing times after therapy |
 
@@ -36,6 +36,8 @@ dD/dt = δ·[H - hD]+ · (1 - D)
 
 F(S; θ) = Sⁿ / (Sⁿ + θⁿ),     G(H) = H^q / (H^q + K^q)
 ```
+
+The letter uses the three-variable form of this model: no attachment loss (*D* = 0, γ = 0) and a linear target (*A\** = α*H*, β = 0), as written in its Supporting Information.
 
 The **instant host** sets *A* = *A\**(*H*) at all times. It shares every equilibrium and fold with the memory host, so any difference between the two under the same forcing is an effect of memory. Reference site: n = q = 4, K = 0.9, θ0 = 0.8, r = 1, α = 1. Integration: classical RK4, step 0.1. The extensions of Experiment 17 (resolution rate ρ, pro-resolving adjunct λ, community memory B) are implemented in that notebook and reduce exactly to this model when switched off.
 
@@ -65,23 +67,13 @@ print(ok, retained)                    # H back to health, ~97% of A retained
 
 ![Peak response to a 21-day challenge after therapy](docs/quickstart_rechallenge.png)
 
-## Reproducing the paper
+## Reproducing the letter
 
-**Simulations.** Every experiment was run in a Google Colab notebook in `notebooks/` (Python 3.13; versions in each export's `software_versions.txt`). Each notebook writes its outputs to a folder named `…_EXPORT` and zips it; those zips are in `results/`, unchanged, with checksums in `results/SHA256SUMS.txt`. Experiments 15–17 and 19 install this package from the repository and build on it (Experiment 17 extends the model and first checks that the extension reduces to the package exactly), and each checks itself against values exported by earlier experiments (see `all_checks.csv` in each export). The package in `src/` is a cleaned copy of the model and protocol code of `Experiment_14_Revision`; `tests/` verifies that it returns the same numbers.
+**Figure 1 and the numbers in the text.** Open `notebooks/Experiment_27_Letter_Figure.ipynb` in Colab (or Jupyter) and run all cells. It needs no input files, runs in about a minute, checks itself and writes `Experiment_27_EXPORT.zip`, which holds the figure, the source data of each panel and the software versions. The archived copy is in `results/`.
+
+**Analyses described in the Supporting Information.** Experiments 14–17 were run in Google Colab (Python 3.13; versions in each export's `software_versions.txt`). Each notebook writes its outputs to a folder named `…_EXPORT` and zips it; those zips are in `results/`, unchanged, with checksums in `results/SHA256SUMS.txt`. Experiments 15–17 install this package from the repository and build on it, and each checks itself against values exported by earlier experiments (see `all_checks.csv` in each export). Experiment 16 reads the exports of Experiments 11, 14 and 15. The package in `src/` is a cleaned copy of the model and protocol code of `Experiment_14_Revision`; `tests/` verifies that it returns the same numbers.
 
 To rerun an experiment, open its notebook in Colab (or Jupyter, skipping any Google Drive mount cell) and run all cells. Several notebooks have a `FAST = True` switch for a smoke test.
-
-**Figures.** The figures of the paper are drawn from the exports by the scripts in `scripts/`:
-
-```bash
-pip install -e ".[notebooks]"
-python -I scripts/prepare_figure_data.py figure_data
-python -I scripts/make_figures_JPR.py    figure_data figures_main
-python -I scripts/make_figures_JPR_SI.py figure_data figures_si
-python -I scripts/make_figure_S22.py     figure_data/E17 figures_s9
-```
-
-Each panel is written with its source data. `scripts/numbers_ledger_JPR.csv` traces every value quoted in the main text to the export and file it comes from.
 
 ## Citation
 

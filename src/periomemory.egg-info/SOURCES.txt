@@ -1,0 +1,15 @@
+LICENSE
+LICENSE-DATA.md
+README.md
+pyproject.toml
+src/periomemory/__init__.py
+src/periomemory/equilibria.py
+src/periomemory/model.py
+src/periomemory/parameters.py
+src/periomemory/protocols.py
+src/periomemory.egg-info/PKG-INFO
+src/periomemory.egg-info/SOURCES.txt
+src/periomemory.egg-info/dependency_links.txt
+src/periomemory.egg-info/requires.txt
+src/periomemory.egg-info/top_level.txt
+tests/test_reproduces_paper.py
