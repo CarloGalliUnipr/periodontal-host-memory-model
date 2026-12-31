@@ -2,13 +2,13 @@
 
 Code, notebooks and exported data for
 
-> Galli C, Colangelo MT, Rossetti S, Meleti M, Calciolari E. **Can increased sensitivity to plaque persist after successful periodontal therapy? A modeling study.** Research Letter, submitted to the *Journal of Periodontal Research*, 2026.
+> Galli C, Colangelo MT, Rossetti S, Meleti M, Calciolari E. **Inflammatory memory after periodontal therapy: a mathematical model of persistent plaque susceptibility.** Research Letter, *Journal of Periodontal Research*, under revision.
 
 [![DOI](https://zenodo.org/badge/1427527316.svg)](https://doi.org/10.5281/zenodo.23513019)
 
 This repository is the **archived scientific record** of the paper. The interactive teaching site, where the model can be explored in the browser, lives separately at **[periodontal-dynamics-lab](https://github.com/CarloGalliUnipr/periodontal-dynamics-lab)**. Results should be cited from this repository (by DOI and version), not from the interactive site.
 
-Release 2.0.0 holds only what the Research Letter uses: the model package, Experiment 27 (Figure 1 and every number in the letter) and the experiments behind the analyses described in its Supporting Information (Experiments 14–17, with Experiment 11 as an input to 16). Releases 1.0.0 and 1.1.0, which accompanied earlier, longer versions of the manuscript, hold every experiment (01–19 and R1–R3) and the figure scripts of those versions. They remain on Zenodo unchanged (see `CHANGELOG.md`).
+Releases 2.x hold only what the Research Letter uses: the model package, Experiment 27 (Figure 1 and the numbers in the letter), Experiment 27B (Section S8 of the Supporting Information, with Tables S1 and S2; added in 2.1.0) and the experiments behind the analyses described in its Supporting Information (Experiments 14–17, with Experiment 11 as an input to 16). Releases 1.0.0 and 1.1.0, which accompanied earlier, longer versions of the manuscript, hold every experiment (01–19 and R1–R3) and the figure scripts of those versions. They remain on Zenodo unchanged (see `CHANGELOG.md`).
 
 > **Not a clinical tool.** The model is phenomenological and uncalibrated; its variables are dimensionless and the time mapping (1 unit ≈ 1.7 days) is illustrative. It does not support choosing recall intervals or predicting patient outcomes.
 
@@ -70,6 +70,8 @@ print(ok, retained)                    # H back to health, ~97% of A retained
 ## Reproducing the letter
 
 **Figure 1 and the numbers in the text.** Open `notebooks/Experiment_27_Letter_Figure.ipynb` in Colab (or Jupyter) and run all cells. It needs no input files, runs in about a minute, checks itself and writes `Experiment_27_EXPORT.zip`, which holds the figure, the source data of each panel and the software versions. The archived copy is in `results/`.
+
+**Section S8, Tables S1 and S2, and the additions to Section S4.** Open `notebooks/Experiment_27B_Minor_Revision.ipynb` and run all cells. It re-analyses the simulations of Experiment 27 with the same model and parameters, needs no input files, runs in under two minutes, compares its output with the printed values and writes `Experiment_27B_EXPORT.zip`. The last cell copies the export to Google Drive in Colab and does nothing elsewhere.
 
 **Analyses described in the Supporting Information.** Experiments 14–17 were run in Google Colab (Python 3.13; versions in each export's `software_versions.txt`). Each notebook writes its outputs to a folder named `…_EXPORT` and zips it; those zips are in `results/`, unchanged, with checksums in `results/SHA256SUMS.txt`. Experiments 15–17 install this package from the repository and build on it, and each checks itself against values exported by earlier experiments (see `all_checks.csv` in each export). Experiment 16 reads the exports of Experiments 11, 14 and 15. The package in `src/` is a cleaned copy of the model and protocol code of `Experiment_14_Revision`; `tests/` verifies that it returns the same numbers.
 

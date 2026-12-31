@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 — 2026-12-31
+
+Release accompanying the minor revision of the Research Letter, now titled "Inflammatory memory after periodontal therapy: a mathematical model of persistent plaque susceptibility". The model package is unchanged (`periomemory` 1.0.0), as are Experiment 27 and Figure 1.
+
+- Added: `Experiment_27B_Minor_Revision.ipynb` and its export. They re-analyse the simulations of Experiment 27, with the same model and parameters, and produce Section S8 of the Supporting Information, Tables S1 and S2, and the additions to Section S4. The export was produced by running the notebook unchanged on 31 Dec 2026; all its checks against the printed values pass.
+- README, notebook and results indexes, `SHA256SUMS.txt` and `CITATION.cff` updated, with the new title of the letter.
+
 ## 2.0.0 — 2026-12-11
 
 Release accompanying the Research Letter submitted to the *Journal of Periodontal Research*, which replaces the longer manuscript of release 1.1.0. The model package is unchanged (`periomemory` 1.0.0).
