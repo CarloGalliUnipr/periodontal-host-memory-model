@@ -2,7 +2,7 @@
 
 Code, notebooks and exported data for
 
-> Galli C, Colangelo MT, Rossetti S, Meleti M, Calciolari E. **Inflammatory memory after periodontal therapy: a mathematical model of persistent plaque susceptibility.** Research Letter, *Journal of Periodontal Research*, under revision.
+> Galli C, Colangelo MT, Rossetti S, Meleti M, Calciolari E. **Inflammatory memory after periodontal therapy: a mathematical model of persistent plaque susceptibility.** Research Letter, *Journal of Periodontal Research*.
 
 [![DOI](https://zenodo.org/badge/1427527316.svg)](https://doi.org/10.5281/zenodo.23513019)
 
